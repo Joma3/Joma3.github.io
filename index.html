@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!--
+  JOSH MAYO PORTFOLIO
+  ==========================================================================
+  All editable content lives in THIS file. css/style.css is appearance only
+  and js/main.js is behaviour only, so you never need to open them to change
+  text, links or projects.
+
+  Search for "EDIT:" to jump from block to block:
+    EDIT: SEO and sharing     page title, description, social preview
+    EDIT: HERO                name, one-liner, location, badge, buttons
+    EDIT: ABOUT               the three paragraphs
+    EDIT: PROJECTS            project cards (copy a card to add one)
+    EDIT: WRITE-UPS           the pop-up write-up for each project
+    EDIT: SKILLS              grouped skill chips
+    EDIT: EXPERIENCE          timeline entries
+    EDIT: CONTACT             email, GitHub, LinkedIn
+
+  These values appear in more than one block. Use search-and-replace so
+  every copy changes together:
+    Site address   https://joma3.github.io/
+    Email          mayo.jrm@gmail.com
+    GitHub         https://github.com/Joma3
+    LinkedIn       https://www.linkedin.com/in/josh-mayo-7b2992273
+    Resume file    JMayo-Resume-2026.pdf
+  ==========================================================================
+-->
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== EDIT: SEO and sharing ===================================== -->
+  <title>Josh Mayo | Security+ certified, SOC and SIEM projects</title>
+  <meta name="description" content="Josh Mayo is a CompTIA Security+ certified cybersecurity graduate in Wyoming, MI. See his Splunk Enterprise SOC lab, his Active Directory lab, his skills and contact details.">
+  <meta name="author" content="Josh Mayo">
+  <link rel="canonical" href="https://joma3.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josh Mayo">
+  <meta property="og:title" content="Josh Mayo | Cybersecurity graduate">
+  <meta property="og:description" content="Security+ certified cybersecurity graduate. Splunk SOC lab, Active Directory lab, skills and contact details.">
+  <meta property="og:url" content="https://joma3.github.io/">
+  <meta property="og:image" content="https://joma3.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Josh Mayo. Cybersecurity graduate building hands-on SOC and SIEM experience. CompTIA Security+ certified.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Josh Mayo | Cybersecurity graduate">
+  <meta name="twitter:description" content="Security+ certified cybersecurity graduate. Splunk SOC lab, Active Directory lab, skills and contact details.">
+  <meta name="twitter:image" content="https://joma3.github.io/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Josh Mayo",
+    "url": "https://joma3.github.io/",
+    "email": "mailto:mayo.jrm@gmail.com",
+    "description": "Cybersecurity graduate building hands-on SOC and SIEM experience.",
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "name": "CompTIA Security+",
+      "credentialCategory": "certification",
+      "recognizedBy": { "@type": "Organization", "name": "CompTIA" }
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Wyoming",
+      "addressRegion": "MI",
+      "addressCountry": "US"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Davenport University"
+    },
+    "knowsAbout": ["Security operations", "SIEM", "Splunk", "Detection engineering", "MITRE ATT&CK", "Sysmon", "Alert triage", "Log analysis", "Active Directory", "Group Policy", "Windows Server", "Linux"],
+    "sameAs": [
+      "https://github.com/Joma3",
+      "https://www.linkedin.com/in/josh-mayo-7b2992273"
+    ]
+  }
+  </script>
+  <!-- ===== end SEO and sharing ======================================= -->
+
+  <meta name="theme-color" content="#10181f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Sets the theme before the page paints, so there is no flash. -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = 'js';
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') { t = 'dark'; }   /* dark unless the visitor picked light */
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">Josh Mayo</a>
+
+      <nav class="nav__primary" aria-label="Primary">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== EDIT: HERO ============================================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero__name">Josh Mayo</h1>
+        <p class="hero__lede">Cybersecurity graduate building hands-on SOC and SIEM experience</p>
+
+        <div class="hero__meta">
+          <p class="hero__location">Wyoming, MI. Open to remote.</p>
+          <p class="badge"><span class="badge__dot" aria-hidden="true"></span>CompTIA Security+ certified</p>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">View projects</a>
+          <a class="btn btn--secondary" href="JMayo-Resume-2026.pdf" download>Download resume</a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== end HERO ================================================ -->
+
+
+    <!-- ===== EDIT: ABOUT ============================================= -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container section__grid">
+        <h2 id="about-title" class="section__title">About</h2>
+        <div class="section__body prose reveal">
+          <p class="prose__lead">I earned a bachelor's degree in computer science from Davenport University in 2025, and I'm working toward my first role in security operations.</p>
+          <p>My focus is blue-team and detection work, and I learn by building. My home lab runs Splunk Enterprise on an Ubuntu laptop, with a Windows VM forwarding its security logs. I write detections for it as code, map them to MITRE ATT&amp;CK, and test each one against a simulated attack. A second lab runs a Windows Server Active Directory domain for a simulated 48-person company, where I work help desk tickets the way a service desk would. I hold the CompTIA Security+ certification and have completed SOC Level 1 training.</p>
+          <p>I'm looking for a SOC analyst 1, help desk, IT support or sys admin role, in the Grand Rapids area or remote.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ===== end ABOUT =============================================== -->
+
+
+    <!-- ===== EDIT: PROJECTS ==========================================
+         One <article class="card"> per project.
+         To add a project: copy a whole <article> block, change the text,
+         and point its "Read write-up" link at a write-up id (see WRITE-UPS).
+         Planned work uses class="card card--planned" and has no link yet.
+         =============================================================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container section__grid">
+        <h2 id="projects-title" class="section__title">Projects</h2>
+        <div class="section__body reveal">
+          <div class="projects">
+
+            <!-- Lead project -->
+            <article class="card card--lead">
+              <div class="card__main">
+                <h3 class="card__title">Splunk Enterprise SOC lab</h3>
+                <p class="card__summary">Splunk Enterprise installed natively on an Ubuntu laptop, with a Windows VM forwarding Sysmon, PowerShell and Windows security logs. Seven detections mapped to MITRE ATT&amp;CK are written as code, tested against simulated attacks, and watched from a SOC dashboard.</p>
+                <ul class="chips" aria-label="Tools used">
+                  <li>Splunk Enterprise</li>
+                  <li>SPL</li>
+                  <li>Sysmon</li>
+                  <li>MITRE ATT&amp;CK</li>
+                  <li>PowerShell</li>
+                  <li>Bash</li>
+                </ul>
+                <p class="card__links">
+                  <a class="card__cta" href="#writeup-splunk" data-writeup aria-haspopup="dialog" aria-label="Read write-up: Splunk Enterprise SOC lab">Read write-up</a>
+                  <a href="https://github.com/Joma3/Splunk-Investigation-Lab" aria-label="View on GitHub: Splunk Enterprise SOC lab">View on GitHub</a>
+                </p>
+              </div>
+              <div class="card__aside">
+                <h4 class="card__aside-title">Results</h4>
+                <dl class="caught">
+                  <div>
+                    <dt>7 of 7 detections fired</dt>
+                    <dd>Brute force, password spraying, a new admin account, log clearing and encoded PowerShell, each reproduced and caught.</dd>
+                  </div>
+                  <div>
+                    <dt>Real alerts, investigated</dt>
+                    <dd>Triaged an unexpected Critical alert and traced a Search Lag health warning to the host going to sleep.</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="card card--lead">
+              <div class="card__main">
+                <h3 class="card__title">Active Directory lab</h3>
+                <p class="card__summary">A Windows Server 2025 domain for a simulated 48-person company, built almost entirely with PowerShell: DNS, DHCP, department file shares with role-based access, Group Policy and least-privilege admin roles, supported through seven documented help desk tickets.</p>
+                <ul class="chips" aria-label="Tools used">
+                  <li>Active Directory</li>
+                  <li>Windows Server 2025</li>
+                  <li>Group Policy</li>
+                  <li>PowerShell</li>
+                  <li>DNS</li>
+                  <li>DHCP</li>
+                </ul>
+                <p class="card__links">
+                  <a class="card__cta" href="#writeup-ad" data-writeup aria-haspopup="dialog" aria-label="Read write-up: Active Directory lab">Read write-up</a>
+                  <a href="https://github.com/Joma3/Active-Directory-Lab" aria-label="View on GitHub: Active Directory lab">View on GitHub</a>
+                </p>
+              </div>
+              <div class="card__aside">
+                <h4 class="card__aside-title">Results</h4>
+                <dl class="caught">
+                  <div>
+                    <dt>7 help desk tickets worked</dt>
+                    <dd>Lockouts, password resets, onboarding, a transfer, an access request and offboarding, each with root cause and prevention.</dd>
+                  </div>
+                  <div>
+                    <dt>No Domain Admin for daily work</dt>
+                    <dd>The help desk can only reset passwords and unlock accounts. IT admins manage accounts inside the company's own OU.</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Planned: from the lab's "Next steps". Edit or delete when it changes. -->
+            <article class="card card--planned card--slot">
+              <p class="card__status">Planned</p>
+              <h3 class="card__title">Linux endpoint monitoring</h3>
+              <p class="card__summary">Adding a Linux machine to the same Splunk lab, with its own index and forwarder, and writing detections for it.</p>
+              <p class="card__links card__links--pending">Write-up coming</p>
+            </article>
+
+          </div>
+
+
+          <!-- ===== EDIT: WRITE-UPS =====================================
+               One <dialog class="writeup"> per write-up. The id must match
+               the href of the card's "Read write-up" link (#writeup-splunk).
+               A write-up also has its own address you can share:
+               https://your-site/#writeup-splunk
+               ============================================================ -->
+
+          <dialog class="writeup" id="writeup-splunk" aria-labelledby="writeup-splunk-title">
+            <header class="writeup__head">
+              <h2 class="writeup__title" id="writeup-splunk-title">Splunk Enterprise SOC lab</h2>
+              <button class="writeup__close" type="button" data-close aria-label="Close write-up">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </header>
+            <div class="writeup__body">
+
+              <h3>Goal</h3>
+              <p>Build a working SOC on my own hardware: a SIEM that collects real Windows telemetry, detections that catch common attacker behaviour, and a dashboard to investigate from. Every detection had to be proven against a simulated attack, not assumed to work.</p>
+
+              <h3>Architecture</h3>
+              <!-- To use your own diagram instead, delete the <div class="flow-wrap"> block and add:
+                   <img src="assets/splunk-architecture.webp" width="1200" height="600"
+                        loading="lazy" alt="Describe the diagram here"> -->
+              <figure class="lab lab--inline">
+                <div class="flow-wrap">
+                  <ol class="flow" aria-label="Lab architecture">
+                    <li class="flow__node">
+                      <span class="flow__role">Endpoint</span>
+                      <span class="flow__name">Windows VM (QEMU/KVM)</span>
+                      <span class="flow__detail">Security, System and Application logs, PowerShell script block logging, Defender and Sysmon</span>
+                    </li>
+                    <li class="flow__node">
+                      <span class="flow__role">Transport</span>
+                      <span class="flow__name">Universal Forwarder</span>
+                      <span class="flow__detail">Sends XML event logs to the host over TCP 9997</span>
+                    </li>
+                    <li class="flow__node flow__node--key">
+                      <span class="flow__role">SIEM</span>
+                      <span class="flow__name">Splunk Enterprise 10.6</span>
+                      <span class="flow__detail">Native install on Ubuntu, with the Windows, Sysmon and CIM add-ons</span>
+                    </li>
+                    <li class="flow__node">
+                      <span class="flow__role">Analyst</span>
+                      <span class="flow__name">Detections and dashboard</span>
+                      <span class="flow__detail">7 scheduled ATT&amp;CK rules and a SOC Overview dashboard</span>
+                    </li>
+                  </ol>
+                </div>
+                <figcaption>Everything runs on one Ubuntu laptop: Splunk natively, and the Windows endpoint as a virtual machine.</figcaption>
+              </figure>
+
+              <h3>Steps</h3>
+              <ol class="writeup__steps">
+                <li>Scripted a clean rebuild of the Splunk server: back up the old configuration, remove the old installs, install Splunk Enterprise as a systemd service, and disable Transparent Huge Pages.</li>
+                <li>Installed the Splunk add-ons for Windows, Sysmon and the Common Information Model (CIM).</li>
+                <li>Set up the Windows VM with Sysmon, PowerShell script block logging and audit policies for logons, account changes and process creation with full command lines.</li>
+                <li>Installed the Universal Forwarder on the VM with a script and confirmed the logs were arriving in Splunk.</li>
+                <li>Wrote seven detections as a Splunk app kept in Git, following the conventions of Splunk's own detection library, and deployed them with a script.</li>
+                <li>Ran a PowerShell script on the VM that safely reproduces each technique and cleans up afterwards, then checked that every alert fired.</li>
+                <li>Built a SOC Overview dashboard in Dashboard Studio, also kept as code in the repository.</li>
+              </ol>
+
+              <h3>Detections</h3>
+              <div class="table-wrap" role="region" aria-label="Detections and MITRE ATT&amp;CK mapping" tabindex="0">
+                <table>
+                  <caption>Seven detections, all fired in validation</caption>
+                  <thead>
+                    <tr><th scope="col">Detection</th><th scope="col">ATT&amp;CK</th><th scope="col">Severity</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Brute force against one account</td><td>T1110.001</td><td>Medium</td></tr>
+                    <tr><td>Password spraying from one source</td><td>T1110.003</td><td>High</td></tr>
+                    <tr><td>Local account created</td><td>T1136.001</td><td>Low</td></tr>
+                    <tr><td>User added to local Administrators</td><td>T1098</td><td>High</td></tr>
+                    <tr><td>New account elevated to admin (correlation)</td><td>T1136.001, T1078.003</td><td>Critical</td></tr>
+                    <tr><td>Event log cleared</td><td>T1070.001</td><td>Critical</td></tr>
+                    <tr><td>Encoded PowerShell command</td><td>T1059.001, T1027</td><td>High</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <figure class="shot">
+                <img src="assets/splunk-dashboard.webp" width="1200" height="750" loading="lazy" decoding="async" alt="SOC Overview dashboard in Splunk showing 7 alerts fired, 10 failed logons, 1 attack source and 1 account created, with alert counts by detection.">
+                <figcaption>The SOC Overview dashboard after a validation run.</figcaption>
+              </figure>
+
+              <h3>Findings</h3>
+              <ul>
+                <li><strong>All seven detections fired.</strong> Each simulated technique produced an alert on the first scheduled run after the five-minute ingestion delay.</li>
+                <li><strong>Validation caught a misconfiguration.</strong> Two alerts showed an Unknown severity and the rest were one level too high, because I had used the wrong severity scale. I corrected it and redeployed.</li>
+                <li><strong>An unexpected Critical alert was benign.</strong> The new-admin-account rule fired on a morning with no testing. I checked the results and the account-change history, found a timing effect rather than a new account, and closed it with a documented reason.</li>
+                <li><strong>A Search Lag warning came from the host sleeping.</strong> Splunk's scheduler log showed skipped detection runs. Charting the scheduler showed runs stopping while the laptop slept and resuming on wake, not a Splunk performance problem.</li>
+              </ul>
+
+              <figure class="shot">
+                <img src="assets/splunk-alerts.webp" width="1200" height="472" loading="lazy" decoding="async" alt="Splunk Triggered Alerts page listing all seven HomeLab detection rules, two of them with severity shown as Unknown.">
+                <figcaption>All seven alerts from the validation run, before the severity fix.</figcaption>
+              </figure>
+
+              <h3>Lessons learned</h3>
+              <ul>
+                <li><strong>Investigate before rebuilding.</strong> My first deployment was slow and full of errors. It turned out to be an unhealthy Docker container running alongside a half-finished native install. After a scripted clean rebuild, Splunk Web went from barely usable to responding in about 1 ms.</li>
+                <li><strong>Keep detections in code.</strong> Storing them in Git and deploying with a script made the severity fix a one-line change and a redeploy, not a hunt through the Splunk interface.</li>
+                <li><strong>Validate, don't assume.</strong> The severity mistake would have shipped without end-to-end testing.</li>
+                <li><strong>Treat every alert as real until proven otherwise.</strong> Even in a lab, triaging the unexpected alert and the health warning was the most useful practice for SOC work.</li>
+              </ul>
+
+              <p class="writeup__more">The detection catalog, with a triage playbook for each rule, the build guide and all scripts are in the <a href="https://github.com/Joma3/Splunk-Investigation-Lab">GitHub repository</a>.</p>
+            </div>
+          </dialog>
+
+          <dialog class="writeup" id="writeup-ad" aria-labelledby="writeup-ad-title">
+            <header class="writeup__head">
+              <h2 class="writeup__title" id="writeup-ad-title">Active Directory lab</h2>
+              <button class="writeup__close" type="button" data-close aria-label="Close write-up">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </header>
+            <div class="writeup__body">
+
+              <h3>Goal</h3>
+              <p>Run the identity side of a small company the way an IT team would: build the domain, model the business, control who can reach what, and support the users through real help desk tickets. Everything except the drive maps is scripted in PowerShell, so the domain can be rebuilt from the repository.</p>
+
+              <h3>Architecture</h3>
+              <figure class="lab lab--inline">
+                <div class="flow-wrap">
+                  <ol class="flow" aria-label="Lab architecture">
+                    <li class="flow__node">
+                      <span class="flow__role">Network</span>
+                      <span class="flow__name">Isolated lab network</span>
+                      <span class="flow__detail">10.10.10.0/24 on the Ubuntu host (QEMU/KVM), behind NAT</span>
+                    </li>
+                    <li class="flow__node flow__node--key">
+                      <span class="flow__role">Domain controller</span>
+                      <span class="flow__name">DC01, Windows Server 2025</span>
+                      <span class="flow__detail">AD DS, DNS, DHCP and file shares for homelab.internal</span>
+                    </li>
+                    <li class="flow__node">
+                      <span class="flow__role">Workstation</span>
+                      <span class="flow__name">WS01, Windows 10</span>
+                      <span class="flow__detail">Domain-joined. Signs in with Kerberos, receives Group Policy and mapped drives.</span>
+                    </li>
+                  </ol>
+                </div>
+                <figcaption>The domain runs on the same Ubuntu host as the Splunk lab, and WS01 can forward its event logs there.</figcaption>
+              </figure>
+
+              <h3>Steps</h3>
+              <ol class="writeup__steps">
+                <li>Created an isolated virtual network on the host, with the domain controller handing out addresses instead of the hypervisor.</li>
+                <li>Built DC01 and promoted it to a new forest, <code>homelab.internal</code>. Configured AD-integrated DNS with a reverse zone and a forwarder, and an authorized DHCP scope.</li>
+                <li>Created an OU structure by department, with separate OUs for computers, groups, admin accounts, service accounts and disabled users.</li>
+                <li>Imported 48 employees across six departments from a CSV file.</li>
+                <li>Created department file shares secured with the AGDLP model and access-based enumeration, so users only see folders they can open.</li>
+                <li>Set the domain password and lockout policy and created three more Group Policy Objects: desktop restrictions for non-IT staff, a workstation security baseline, and department drive maps.</li>
+                <li>Delegated least-privilege rights to the help desk and IT admin groups, then joined WS01 to the domain and installed the admin tools on it.</li>
+                <li>Worked seven help desk tickets from WS01, signed in as the role that would handle each one, and documented them.</li>
+              </ol>
+
+              <h3>Access model</h3>
+              <p>Permissions follow Microsoft's AGDLP model. Users go into global groups by department or role, those groups are nested into domain local groups, and only the domain local groups get NTFS permissions. No user is ever granted access directly, so giving Marketing read access to the Sales share is one group nesting.</p>
+
+              <div class="table-wrap" role="region" aria-label="Group Policy Objects" tabindex="0">
+                <table>
+                  <caption>Group Policy</caption>
+                  <thead>
+                    <tr><th scope="col">Policy</th><th scope="col">Applies to</th><th scope="col">Settings</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Default Domain Policy</td><td>Whole domain</td><td>12+ character complex passwords, 90-day maximum age, lockout after 5 failures for 15 minutes</td></tr>
+                    <tr><td>User Restrictions</td><td>All non-IT departments</td><td>No Control Panel, Command Prompt or removable storage. Password-protected screen saver.</td></tr>
+                    <tr><td>Workstation Security</td><td>Workstations</td><td>15-minute inactivity lock, sign-in legal notice, LLMNR disabled</td></tr>
+                    <tr><td>Drive Maps</td><td>All users</td><td>P: drive for the public share, S: drive for the user's own department</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <figure class="shot">
+                <img src="assets/ad-group-policy.webp" width="1200" height="779" loading="lazy" decoding="async" alt="Windows 10 workstation signed in as a Sales user. Command Prompt says it has been disabled by the administrator, and File Explorer shows the Public P: and Sales S: network drives.">
+                <figcaption>Group Policy on WS01 for a Sales employee: Command Prompt is blocked, and the P: and S: drives are mapped.</figcaption>
+              </figure>
+
+              <h3>Help desk tickets</h3>
+              <div class="table-wrap" role="region" aria-label="Help desk tickets" tabindex="0">
+                <table>
+                  <caption>Seven tickets, all resolved and documented</caption>
+                  <thead>
+                    <tr><th scope="col">Ticket</th><th scope="col">Scenario</th><th scope="col">Key skill</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>HD-0001</td><td>Account locked out</td><td>Tracing the lockout source with event 4740</td></tr>
+                    <tr><td>HD-0002</td><td>Forgotten password</td><td>Identity verification and a secure reset</td></tr>
+                    <tr><td>HD-0003</td><td>Account unexpectedly disabled</td><td>Escalating, then finding who disabled it with event 4725</td></tr>
+                    <tr><td>HD-0004</td><td>New hire onboarding</td><td>Account standards and group-based access</td></tr>
+                    <tr><td>HD-0005</td><td>Department transfer</td><td>Removing old access to prevent privilege creep</td></tr>
+                    <tr><td>HD-0006</td><td>Access request</td><td>Data-owner approval and a new role group</td></tr>
+                    <tr><td>HD-0007</td><td>Offboarding</td><td>Disable rather than delete, and keep an audit trail</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Findings</h3>
+              <ul>
+                <li><strong>A lockout is a security question too.</strong> In HD-0001 I checked that only one account was locked and traced the failed sign-ins to the user's own workstation with event 4740 before unlocking it, which ruled out an attack.</li>
+                <li><strong>Least privilege worked as designed.</strong> In HD-0003 the help desk couldn't re-enable a disabled account and got Access denied, so the ticket was escalated to an IT admin.</li>
+                <li><strong>Find out why before restoring.</strong> An unexpected disable can mean a compromised admin account, so I used event 4725 to find who disabled it. It turned out to be an administrator's mistake, not an incident.</li>
+                <li><strong>Transfers need access removed, not only added.</strong> In HD-0005 the old Sales group was removed in the same change, and the user had to sign out and back in for the new group membership to apply.</li>
+              </ul>
+
+              <figure class="shot">
+                <img src="assets/ad-users.webp" width="1200" height="758" loading="lazy" decoding="async" alt="Active Directory Users and Computers on DC01 showing the HomeLab OU tree with department, computer, group, admin, service account and disabled user OUs, and the IT department's users.">
+                <figcaption>The company's OU structure in Active Directory Users and Computers on DC01.</figcaption>
+              </figure>
+
+              <!-- DRAFT: check these against your own experience and add more. -->
+              <h3>Lessons learned</h3>
+              <ul>
+                <li><strong>Drive mapping is easier with one GPO and item-level targeting.</strong> Group Policy Preferences have no clean PowerShell interface, so I set up the drive maps by hand in Group Policy Management. One policy gives everyone a P: drive, and item-level targeting on each department group points S: at that user's own share. Testing needed <code>gpupdate /force</code> and a fresh sign-in.</li>
+                <li><strong>Group design decides how easy access is to manage.</strong> With AGDLP, an access request became one group nesting instead of permission changes on a folder.</li>
+                <li><strong>Document every ticket.</strong> Writing down the investigation, root cause and prevention turns a quick fix into a record the next technician can use.</li>
+              </ul>
+
+              <p class="writeup__more">The build scripts, rebuild guide and every ticket in full are in the <a href="https://github.com/Joma3/Active-Directory-Lab">GitHub repository</a>.</p>
+            </div>
+          </dialog>
+          <!-- ===== end WRITE-UPS ======================================== -->
+
+        </div>
+      </div>
+    </section>
+    <!-- ===== end PROJECTS ============================================ -->
+
+
+    <!-- ===== EDIT: SKILLS ============================================
+         Each <li> is one chip. Only list what you can talk about in an
+         interview.
+         =============================================================== -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container section__grid">
+        <h2 id="skills-title" class="section__title">Skills</h2>
+        <div class="section__body skills reveal">
+
+          <div class="skills__group">
+            <h3 id="skills-sec">Security and monitoring</h3>
+            <ul class="chips" aria-labelledby="skills-sec">
+              <li>Detection engineering</li>
+              <li>MITRE ATT&amp;CK mapping</li>
+              <li>SIEM administration</li>
+              <li>Log analysis</li>
+              <li>Threat hunting</li>
+              <li>Intrusion detection</li>
+              <li>Alert triage</li>
+              <li>Help desk ticketing</li>
+              <li>Phishing analysis</li>
+              <li>Threat intelligence</li>
+              <li>Incident response</li>
+              <li>Traffic analysis</li>
+              <li>Vulnerability assessment</li>
+            </ul>
+          </div>
+
+          <div class="skills__group">
+            <h3 id="skills-sys">Systems and networking</h3>
+            <ul class="chips" aria-labelledby="skills-sys">
+              <li>Active Directory</li>
+              <li>Group Policy</li>
+              <li>Windows Server</li>
+              <li>DNS</li>
+              <li>DHCP</li>
+              <li>Role-based access (AGDLP)</li>
+              <li>NTFS and share permissions</li>
+              <li>Windows</li>
+              <li>Ubuntu Linux</li>
+              <li>QEMU/KVM virtual machines</li>
+              <li>Windows event logs</li>
+              <li>Windows audit policy</li>
+              <li>Virtual lab networking</li>
+            </ul>
+          </div>
+
+          <div class="skills__group">
+            <h3 id="skills-tools">Tools</h3>
+            <ul class="chips" aria-labelledby="skills-tools">
+              <li>Splunk Enterprise</li>
+              <li>SPL</li>
+              <li>Sysmon</li>
+              <li>Splunk Universal Forwarder</li>
+              <li>Splunk Dashboard Studio</li>
+              <li>Splunk CIM</li>
+              <li>Active Directory Users and Computers</li>
+              <li>PowerShell</li>
+              <li>Bash</li>
+              <li>Nmap</li>
+              <li>Git and GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skills__group">
+            <h3 id="skills-certs">Certifications and training</h3>
+            <ul class="chips" aria-labelledby="skills-certs">
+              <li>CompTIA Security+</li>
+              <li>SOC Level 1 training</li>
+              <li>SEC101 Pathway (45 hours)</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ===== end SKILLS ============================================== -->
+
+
+    <!-- ===== EDIT: EXPERIENCE ========================================
+         Newest first. Each <li class="timeline__item"> is one entry.
+         =============================================================== -->
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container section__grid">
+        <h2 id="experience-title" class="section__title">Experience</h2>
+        <div class="section__body reveal">
+          <ol class="timeline">
+
+            <li class="timeline__item">
+              <p class="timeline__when">November 2026</p>
+              <h3 class="timeline__what">CompTIA Security+</h3>
+              <p class="timeline__where">CompTIA</p>
+              <p class="timeline__detail">Passed the Security+ certification exam.</p>
+            </li>
+
+            <li class="timeline__item timeline__item--current">
+              <p class="timeline__when">June 2026 to present</p>
+              <h3 class="timeline__what">Order Builder</h3>
+              <p class="timeline__where">Reyes Coca-Cola Bottling, Caledonia, MI</p>
+              <p class="timeline__detail">Scan, select and load products onto pallets and trucks, coordinate with large crews, and troubleshoot malfunctioning headsets and printers.</p>
+            </li>
+
+            <li class="timeline__item">
+              <!-- Add the provider and completion date here if you'd like them shown. -->
+              <p class="timeline__when">Training, completed</p>
+              <h3 class="timeline__what">SOC Level 1</h3>
+              <p class="timeline__where">Security operations training</p>
+              <p class="timeline__detail">Hands-on practice in alert triage, log analysis, phishing analysis and threat intelligence. Also completed the 45-hour SEC101 Pathway.</p>
+            </li>
+
+            <li class="timeline__item">
+              <p class="timeline__when">2025</p>
+              <h3 class="timeline__what">Bachelor of Science in Computer Science</h3>
+              <p class="timeline__where">Davenport University</p>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ===== end EXPERIENCE ========================================== -->
+
+
+    <!-- ===== EDIT: CONTACT =========================================== -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container section__grid">
+        <h2 id="contact-title" class="section__title">Contact</h2>
+        <div class="section__body reveal">
+          <p class="contact__lede">I'm open to SOC analyst 1, help desk, IT support and sys admin roles. Email is the fastest way to reach me.</p>
+          <p><a class="btn btn--primary" href="mailto:mayo.jrm@gmail.com">Email Josh</a></p>
+          <dl class="contact__list">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:mayo.jrm@gmail.com">mayo.jrm@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/Joma3">github.com/Joma3</a></dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/josh-mayo-7b2992273">linkedin.com/in/josh-mayo-7b2992273</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <!-- ===== end CONTACT ============================================= -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span data-year>2026</span> Josh Mayo. Built with plain HTML, CSS and JavaScript.</p>
+      <p><a href="#home">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
